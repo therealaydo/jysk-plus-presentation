@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JYSK+ presentation</title>
-<meta name="description" content="INT Team 9’s JYSK+ final concept presentation with five findings, a prototype walkthrough and next steps.">
+<meta name="description" content="INT Team 9’s JYSK+ final concept presentation with research findings, solutions, a prototype walkthrough and next steps.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
@@ -110,14 +110,18 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
 .finding-levels{--finding-panel:#f2ecdd;--finding-accent:#725924}
 .finding-copy{position:absolute;left:120px;top:51%;transform:translateY(-50%);width:845px}
 .finding h2{font-size:66px;line-height:1.04;text-wrap:pretty;margin-bottom:26px}
-.finding-discovery{border-left:5px solid var(--finding-accent);padding-left:22px;margin-bottom:26px}
-.finding-label,.finding dt{font-size:18px;font-weight:800;letter-spacing:.085em;text-transform:uppercase;color:var(--finding-accent)}
-.finding blockquote{margin:6px 0 0;font-size:34px;line-height:1.28;font-weight:600;text-wrap:pretty}
-.finding-context{color:var(--muted);font-size:23px;line-height:1.34;margin-top:8px}
-.finding dl{margin:0}
-.finding-row{display:grid;grid-template-columns:125px minmax(0,1fr);gap:10px;padding:13px 0;border-top:2px solid var(--line)}
-.finding-row dt{padding-top:4px}
-.finding dd{margin:0;font-size:25px;line-height:1.36;text-wrap:pretty}
+.finding-solution{font-size:41px;font-weight:600;line-height:1.32;text-wrap:pretty}
+.finding-value{border-top:2px solid var(--line);margin-top:42px;padding-top:24px}
+.finding-value h3{margin-bottom:10px;font-size:21px;font-weight:800;letter-spacing:.085em;text-transform:uppercase;color:var(--finding-accent)}
+.finding-value p{font-size:31px;line-height:1.42;text-wrap:pretty}
+.research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:62px;margin-top:64px}
+.research-grid-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:110px}
+.research-card{border-top:4px solid var(--navy);padding-top:28px}
+.research-card h3{font-size:38px;line-height:1.15;min-height:88px;text-wrap:pretty}
+.research-grid-2 h3{min-height:44px}
+.research-card blockquote{margin:18px 0 24px;padding-left:18px;border-left:3px solid #9db0d6;color:var(--navy);font-size:33px;font-weight:600;line-height:1.3;text-wrap:pretty}
+.research-context{color:var(--muted);font-size:24px;line-height:1.38;margin-bottom:15px}
+.research-problem{border-top:2px solid var(--line);padding-top:17px;font-size:27px;line-height:1.4;text-wrap:pretty}
 .finding-visual{position:absolute;inset:0 0 0 54%;display:grid;place-items:center;background:var(--finding-panel)}
 .finding-phone{display:block;width:482px;aspect-ratio:390/700;padding:10px;border-radius:49px;background:#1F2329;box-shadow:0 30px 75px rgba(28,37,48,.25);transform:translate(78px,32px) scale(.93);transition:opacity .7s ease,transform .90s cubic-bezier(.15,.82,.22,1)}
 .finding.on .finding-phone{transform:translate(0,0) scale(1)}
@@ -125,15 +129,54 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
 .finding-phone:focus-visible{outline:5px solid var(--navy);outline-offset:6px}
 </style>
 
-<section class="slide finding finding-atelier" data-label="Key findings">
+<section class="slide research" data-label="Key findings">
+  <h2 class="a">Where the experience falls short</h2>
+  <div class="research-grid research-grid-3">
+        <article class="research-card a" style="--d:1">
+            <h3>JYSK feels interchangeable</h3>
+            <blockquote>“I thought the products at [competitor] were a little more unique and had more personality.”</blockquote>
+            <p class="research-context">Shoppers see JYSK as practical, affordable and accessible, with little to set it apart.</p>
+            <p class="research-problem">Shoppers see few distinctive pieces that would make them seek out JYSK.</p>
+        </article>
+        <article class="research-card a" style="--d:2">
+            <h3>Inspiration happens elsewhere</h3>
+            <blockquote>“I like to refresh my home with the changing seasons.”</blockquote>
+            <p class="research-context">Shoppers look to Pinterest and social media for ideas.</p>
+            <p class="research-problem">Shoppers have few reasons to revisit JYSK between purchases and can struggle to find pieces that go together.</p>
+        </article>
+        <article class="research-card a" style="--d:3">
+            <h3>Communication overload</h3>
+            <blockquote>“I don&#x27;t like being bombarded with emails.”</blockquote>
+            <p class="research-context">Customers want control over how brands contact them.</p>
+            <p class="research-problem">Irrelevant promotions and too many notifications can make customers tune out.</p>
+        </article></div>
+</section>
+
+<section class="slide research" data-label="Key findings">
+  <h2 class="a">Why loyalty drops off</h2>
+  <div class="research-grid research-grid-2">
+        <article class="research-card a" style="--d:1">
+            <h3>Membership takes effort</h3>
+            <blockquote>“I prefer programmes where everything is available in an app and I don&#x27;t need to do much myself.”</blockquote>
+            
+            <p class="research-problem">Members can forget their membership or miss benefits if identifying themselves adds effort at checkout.</p>
+        </article>
+        <article class="research-card a" style="--d:2">
+            <h3>Rewards feel unclear</h3>
+            <blockquote>“When I actually save money.”</blockquote>
+            <p class="research-context">Customers value tangible financial benefits.</p>
+            <p class="research-problem">Unclear rewards make membership feel less valuable and give shoppers little reason to stay loyal.</p>
+        </article></div>
+</section>
+
+<section class="slide finding finding-atelier" data-label="The solution">
   <div class="finding-copy">
     <h2 class="a">JYSK Atelier</h2>
-    <div class="finding-discovery a" style="--d:1">
-      <p class="finding-label">Discovery</p>
-      <blockquote>“I thought the products at [competitor] were a little more unique and had more personality.”</blockquote>
-      <p class="finding-context">Shoppers see JYSK as practical, affordable and accessible, with little to set it apart.</p>
+    <p class="finding-solution a" style="--d:1">Designer collaborations, limited-edition collections and member-exclusive pieces.</p>
+    <div class="finding-value a" style="--d:3">
+      <h3>Expected value</h3>
+      <p>A more distinctive brand, higher perceived value and a stronger emotional connection.</p>
     </div>
-    <dl><div class="finding-row a" style="--d:2"><dt>Problem</dt><dd>JYSK can feel interchangeable, with few distinctive pieces to desire or feel attached to.</dd></div><div class="finding-row a" style="--d:3"><dt>Solution</dt><dd>Designer collaborations, limited-edition collections and member-exclusive pieces.</dd></div><div class="finding-row a" style="--d:4"><dt>Value</dt><dd>A more distinctive brand, higher perceived value and a stronger emotional connection.</dd></div></dl>
   </div>
   <div class="finding-visual">
     <a class="finding-phone a" style="--d:2" href="https://evelliinaa.github.io/jysk-loyalty-prototype/#/atelier"
@@ -143,15 +186,14 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
   </div>
 </section>
 
-<section class="slide finding finding-inspiration" data-label="Key findings">
+<section class="slide finding finding-inspiration" data-label="The solution">
   <div class="finding-copy">
     <h2 class="a">Inspiration</h2>
-    <div class="finding-discovery a" style="--d:1">
-      <p class="finding-label">Discovery</p>
-      <blockquote>“I like to refresh my home with the changing seasons.”</blockquote>
-      <p class="finding-context">Shoppers look to Pinterest and social media for ideas.</p>
+    <p class="finding-solution a" style="--d:1">Scrollboard and seasonal collections bring together shoppable videos, saved looks and Shop the Look.</p>
+    <div class="finding-value a" style="--d:3">
+      <h3>Expected value</h3>
+      <p>Seasonal reasons to return, more product discovery and opportunities to shop related pieces.</p>
     </div>
-    <dl><div class="finding-row a" style="--d:2"><dt>Problem</dt><dd>Inspiration happens elsewhere. Shoppers have few reasons to return between purchases and can struggle to find pieces that go together.</dd></div><div class="finding-row a" style="--d:3"><dt>Solution</dt><dd>Scrollboard and seasonal collections bring together shoppable videos, saved looks and Shop the Look.</dd></div><div class="finding-row a" style="--d:4"><dt>Value</dt><dd>Seasonal reasons to return, more product discovery and opportunities to shop related pieces.</dd></div></dl>
   </div>
   <div class="finding-visual">
     <a class="finding-phone a" style="--d:2" href="https://evelliinaa.github.io/jysk-loyalty-prototype/#/reels"
@@ -161,15 +203,14 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
   </div>
 </section>
 
-<section class="slide finding finding-messages" data-label="Key findings">
+<section class="slide finding finding-messages" data-label="The solution">
   <div class="finding-copy">
     <h2 class="a">Customisable communication</h2>
-    <div class="finding-discovery a" style="--d:1">
-      <p class="finding-label">Discovery</p>
-      <blockquote>“I don&#x27;t like being bombarded with emails.”</blockquote>
-      <p class="finding-context">Customers want control over how brands contact them.</p>
+    <p class="finding-solution a" style="--d:1">Members set frequency with a slider and choose topics and channels, including turning messages off.</p>
+    <div class="finding-value a" style="--d:3">
+      <h3>Expected value</h3>
+      <p>More relevant updates, less fatigue and more control, which can build trust over time.</p>
     </div>
-    <dl><div class="finding-row a" style="--d:2"><dt>Problem</dt><dd>Irrelevant promotions and too many notifications can make customers tune out.</dd></div><div class="finding-row a" style="--d:3"><dt>Solution</dt><dd>Members set frequency with a slider and choose topics and channels, including turning messages off.</dd></div><div class="finding-row a" style="--d:4"><dt>Value</dt><dd>More relevant updates, less fatigue and more control, which can build trust over time.</dd></div></dl>
   </div>
   <div class="finding-visual">
     <a class="finding-phone a" style="--d:2" href="https://evelliinaa.github.io/jysk-loyalty-prototype/#/profile/messages"
@@ -179,15 +220,14 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
   </div>
 </section>
 
-<section class="slide finding finding-wallet" data-label="Key findings">
+<section class="slide finding finding-wallet" data-label="The solution">
   <div class="finding-copy">
     <h2 class="a">Digital membership card</h2>
-    <div class="finding-discovery a" style="--d:1">
-      <p class="finding-label">Discovery</p>
-      <blockquote>“I prefer programmes where everything is available in an app and I don&#x27;t need to do much myself.”</blockquote>
-      
+    <p class="finding-solution a" style="--d:1">The in-app card gives members quick access to their barcode. The prototype also demos Add to Wallet.</p>
+    <div class="finding-value a" style="--d:3">
+      <h3>Expected value</h3>
+      <p>Less to remember, easier checkout and more chances for members to use their benefits.</p>
     </div>
-    <dl><div class="finding-row a" style="--d:2"><dt>Problem</dt><dd>Members can forget their membership or miss benefits if identifying themselves adds effort at checkout.</dd></div><div class="finding-row a" style="--d:3"><dt>Solution</dt><dd>The in-app card gives members quick access to their barcode. The prototype also demos Add to Wallet.</dd></div><div class="finding-row a" style="--d:4"><dt>Value</dt><dd>Less to remember, easier checkout and more chances for members to use their benefits.</dd></div></dl>
   </div>
   <div class="finding-visual">
     <a class="finding-phone a" style="--d:2" href="https://evelliinaa.github.io/jysk-loyalty-prototype/#/membership"
@@ -197,15 +237,14 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
   </div>
 </section>
 
-<section class="slide finding finding-levels" data-label="Key findings">
+<section class="slide finding finding-levels" data-label="The solution">
   <div class="finding-copy">
     <h2 class="a">Progressive membership levels</h2>
-    <div class="finding-discovery a" style="--d:1">
-      <p class="finding-label">Discovery</p>
-      <blockquote>“When I actually save money.”</blockquote>
-      <p class="finding-context">Customers value tangible financial benefits.</p>
+    <p class="finding-solution a" style="--d:1">Digital stamps unlock levels with proposed perks such as a birthday surprise and Gold free delivery.</p>
+    <div class="finding-value a" style="--d:3">
+      <h3>Expected value</h3>
+      <p>Visible progress builds anticipation and can encourage repeat purchases and long-term loyalty.</p>
     </div>
-    <dl><div class="finding-row a" style="--d:2"><dt>Problem</dt><dd>Unclear rewards make membership feel less valuable and give shoppers little reason to stay loyal.</dd></div><div class="finding-row a" style="--d:3"><dt>Solution</dt><dd>Digital stamps unlock levels with proposed perks such as a birthday surprise and Gold free delivery.</dd></div><div class="finding-row a" style="--d:4"><dt>Value</dt><dd>Visible progress builds anticipation and can encourage repeat purchases and long-term loyalty.</dd></div></dl>
   </div>
   <div class="finding-visual">
     <a class="finding-phone a" style="--d:2" href="https://evelliinaa.github.io/jysk-loyalty-prototype/#/membership"
