@@ -55,9 +55,8 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
 :focus-visible { outline: 4px solid #6d95ce; outline-offset: 5px; }
 
 .cover { background: linear-gradient(110deg, #fff 58%, #f5f8fe 100%); }
-.cover-copy { position: absolute; z-index: 2; left: 120px; top: 222px; width: 1160px; }
+.cover-copy { position: absolute; z-index: 2; left: 120px; top: 258px; width: 1160px; }
 .cover h1 { font-size: 112px; max-width: 1035px; }
-.cover-lead { max-width: 820px; font-size: 38px; line-height: 1.4; margin-top: 35px; }
 .cover-goose { position: absolute; top: -25px; right: -100px; width: 755px; height: 1195px; color: #d6e1f3; transform: scaleX(-1); pointer-events: none; }
 .cover-stamps {
   position: relative; width: 665px; margin-top: 41px; padding: 23px 34px 25px; border-radius: 27px;
@@ -145,14 +144,14 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
 }
 .device {
   position: relative; width: 414px; height: 903px; padding: 10px; border-radius: 62px;
-  background: linear-gradient(125deg,#d9e8f7 0%,#a7c2df 28%,#769cc3 53%,#c7d9ec 78%,#a0bddd 96%);
-  border: 2px solid #aac2d9;
-  box-shadow: inset 0 0 0 2px #e8f3fb, 0 33px 68px #203c5a36, 0 9px 22px #203c5a28;
+  background: linear-gradient(125deg,#f3f4f4 0%,#d1d2d3 25%,#9da0a3 53%,#ececed 78%,#b4b6b8 96%);
+  border: 2px solid #b6b8ba;
+  box-shadow: inset 0 0 0 2px #f7f7f7, 0 33px 68px #21293036, 0 9px 22px #21293028;
   transform: translate(62px,29px) scale(.945);
   transition: opacity .72s ease, transform .88s cubic-bezier(.2,.8,.25,1);
 }
-.device::before,.device::after { content: ""; position: absolute; width: 5px; border-radius: 3px; background: linear-gradient(to right,#a4bdd9,#6d91b5); }
-.device::before { left: -5px; top: 210px; height: 67px; box-shadow: 0 76px #85a9cc; }
+.device::before,.device::after { content: ""; position: absolute; width: 5px; border-radius: 3px; background: linear-gradient(to right,#d2d3d4,#939699); }
+.device::before { left: -5px; top: 210px; height: 67px; box-shadow: 0 76px #b4b6b8; }
 .device::after { right: -5px; top: 234px; height: 77px; }
 .device-screen {
   height: 100%; overflow: hidden; border-radius: 51px; background: #fff;
@@ -203,6 +202,7 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
 .closing-copy { margin-top: -10px; }
 .closing-lines p { font-size: 59px; line-height: 1.35; font-weight: 700; color: #d3ddf0; }
 .closing-lines p:last-child { margin-top: 22px; color: #fff; font-weight: 800; }
+.closing-logo { display: inline-block; width: 182px; height: auto; margin-right: 10px; vertical-align: -.035em; color: #fff; }
 .closing .thanks { margin-top: 83px; color: #d7e3f7; font-size: 36px; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .cover-stamps.celebrate .confetti i { display: none; }
@@ -222,14 +222,13 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
   <svg class="cover-goose" viewBox="-1 1 17 29" aria-hidden="true"><use href="#jysk-goose"/></svg>
   <div class="cover-copy">
     <h1 class="a " style="--d:0">A reason to return to JYSK</h1>
-    <p class="a cover-lead" style="--d:1">A membership for finding, saving and shopping room ideas.</p>
     <div class="cover-stamps a" style="--d:2" aria-label="Animated example of an eight-stamp JYSK+ card">
       <div class="stamp-top"><span>JYSK+ stamp card</span><span id="stamp-count">2 of 8 stamps</span></div>
       <div class="cover-slots" aria-hidden="true"><span class="cover-slot"><span class="slot-number">1</span><svg viewBox="-1 1 17 29"><use href="#jysk-goose"/></svg></span><span class="cover-slot"><span class="slot-number">2</span><svg viewBox="-1 1 17 29"><use href="#jysk-goose"/></svg></span><span class="cover-slot"><span class="slot-number">3</span><svg viewBox="-1 1 17 29"><use href="#jysk-goose"/></svg></span><span class="cover-slot"><span class="slot-number">4</span><svg viewBox="-1 1 17 29"><use href="#jysk-goose"/></svg></span><span class="cover-slot"><span class="slot-number">5</span><svg viewBox="-1 1 17 29"><use href="#jysk-goose"/></svg></span><span class="cover-slot"><span class="slot-number">6</span><svg viewBox="-1 1 17 29"><use href="#jysk-goose"/></svg></span><span class="cover-slot"><span class="slot-number">7</span><svg viewBox="-1 1 17 29"><use href="#jysk-goose"/></svg></span><span class="cover-slot"><span class="slot-number">8</span><svg viewBox="-1 1 17 29"><use href="#jysk-goose"/></svg></span></div>
       <div class="stamp-track" aria-hidden="true"><div id="stamp-fill"></div></div>
       <div class="confetti" aria-hidden="true"><i style="--cx:-148px;--cy:-70px;--spin:120deg;--confetti-colour:#143c8a"></i><i style="--cx:-125px;--cy:16px;--spin:-210deg;--confetti-colour:#74a4d5"></i><i style="--cx:-96px;--cy:-126px;--spin:185deg;--confetti-colour:#e8ae43"></i><i style="--cx:-70px;--cy:65px;--spin:283deg;--confetti-colour:#0a5980"></i><i style="--cx:-54px;--cy:-93px;--spin:-130deg;--confetti-colour:#91bda4"></i><i style="--cx:-29px;--cy:-149px;--spin:295deg;--confetti-colour:#426bc3"></i><i style="--cx:-20px;--cy:81px;--spin:172deg;--confetti-colour:#d6a049"></i><i style="--cx:11px;--cy:-128px;--spin:220deg;--confetti-colour:#628dc0"></i><i style="--cx:27px;--cy:65px;--spin:-99deg;--confetti-colour:#8abab1"></i><i style="--cx:48px;--cy:-98px;--spin:342deg;--confetti-colour:#143c8a"></i><i style="--cx:72px;--cy:49px;--spin:190deg;--confetti-colour:#e8ae43"></i><i style="--cx:83px;--cy:-139px;--spin:-211deg;--confetti-colour:#70a4d6"></i><i style="--cx:109px;--cy:-87px;--spin:160deg;--confetti-colour:#84b49c"></i><i style="--cx:127px;--cy:34px;--spin:205deg;--confetti-colour:#4166ab"></i><i style="--cx:149px;--cy:-55px;--spin:125deg;--confetti-colour:#dbaf6d"></i><i style="--cx:160px;--cy:-16px;--spin:-175deg;--confetti-colour:#143c8a"></i><i style="--cx:-164px;--cy:-24px;--spin:213deg;--confetti-colour:#84b49c"></i><i style="--cx:66px;--cy:-33px;--spin:225deg;--confetti-colour:#6895ce"></i></div>
     </div>
-    <p class="a team-names" style="--d:4">Agata · Dorian · Eveliina · Greg K Toth · Malina</p>
+    <p class="a team-names" style="--d:4">Agata · Dorian · Evelīna · Greg · Malina</p>
   </div>
 </section><section class="slide s2" data-label="The challenge">
   <p class="a problem-label" style="--d:0">Problem statement</p>
@@ -384,7 +383,10 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
     </section>
     </div></section><section class="slide closing" data-label="" data-dark="1">
   <div class="closing-copy">
-    <div class="closing-lines"><p class="a " style="--d:0">The quiz says hello.</p><p class="a " style="--d:2">The reels make you dream.</p><p class="a " style="--d:4">The stamps bring you back.</p><p class="a " style="--d:6">The Atelier sends you to the store nearby.</p><p class="a " style="--d:8">JYSK+ turns a shop into a habit.</p></div>
+    <div class="closing-lines">
+      <p class="a " style="--d:0">The quiz says hello.</p><p class="a " style="--d:2">The reels make you dream.</p><p class="a " style="--d:4">The stamps bring you back.</p><p class="a " style="--d:6">The Atelier sends you to the store nearby.</p>
+      <p class="a closing-tagline" style="--d:8"><svg class="closing-logo" viewBox="0 0 49.67 12.25" role="img" aria-label="JYSK+"><use href="#jysk-logo"/></svg> turns a shop into a habit.</p>
+    </div>
     <p class="a thanks" style="--d:10">Thank you. Questions?</p>
   </div>
 </section>
