@@ -51,6 +51,7 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
 #label { min-height: 36px; }
 #nav { position: fixed; right: 20px; bottom: 18px; display: flex; gap: 10px; z-index: 10; opacity: .48; transition: opacity .3s; }
 #nav:hover, #nav:focus-within { opacity: 1; }
+:fullscreen #nav { left: 50%; right: auto; transform: translateX(-50%); }
 #nav button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); font: 700 20px "Open Sans", sans-serif; cursor: pointer; }
 :focus-visible { outline: 4px solid #6d95ce; outline-offset: 5px; }
 
@@ -128,7 +129,10 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
 .solution-levels { --scene: #f3eddf; --edge: #796028; }
 .solution-inspiration { --scene: #e5ede2; --edge: #4b6a51; }
 .solution-atelier { --scene: #efe3d7; --edge: #79513a; }
-.walkthrough { --scene: #e2edf9; }
+.walkthrough .device-stage { background: var(--navy); }
+.walkthrough-scale { transform: scale(var(--walkthrough-scale, 1)); }
+.walkthrough-active #count { color: #e7efff; transform: translateX(65px); }
+:fullscreen #stage { border-radius: 0; }
 .solution-copy {
   position: absolute; left: 120px; top: 51%; width: 835px;
   transform: translateY(-50%);
@@ -349,7 +353,7 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
   <div class="solution-copy">
     <h2 class="a " style="--d:0">Live walkthrough</h2>
   </div>
-  <div class="device-stage">
+  <div class="device-stage"><div class="walkthrough-scale">
     <div class="device a" style="--d:1.9" aria-label="iPhone-style prototype mockup">
       <div class="device-screen">
         <div class="status" aria-hidden="true">
@@ -364,7 +368,7 @@ h3{font-size:36px;font-weight:700;line-height:1.2}
     
       </div>
     </div>
-    </div>
+    </div></div>
 </section><section class="slide validation" data-label="Validation">
   <h2 class="a " style="--d:0">What testers noticed</h2>
   <div class="feedback-grid"><section class="feedback-column"><h3 class="a " style="--d:1">Strengths</h3><blockquote class="a " style="--d:2">“I really like the inspiration section, especially the videos and the small product thumbnails.”</blockquote><blockquote class="a " style="--d:4">“The idea of earning stamps through fun quizzes makes the loyalty programme more engaging.”</blockquote><blockquote class="a " style="--d:6">“I would find the Shop the Look feature even more appealing if purchasing products together came with an additional discount.”</blockquote></section><section class="feedback-column"><h3 class="a " style="--d:2">Concerns</h3><blockquote class="a " style="--d:3">“Do I have to purchase the whole look together?”</blockquote><blockquote class="a " style="--d:5">“What happens after I reserve an item? What do I need to do next?”</blockquote><blockquote class="a " style="--d:7">“The membership levels feel a little overwhelming. I would prefer a simpler overview of the benefits.”</blockquote></section></div>
@@ -410,9 +414,21 @@ let current = -1;
 let coverTimer, labelTimer;
 let earned = -1;
 
+const DESIGN_WIDTH = 1920;
+const DESIGN_HEIGHT = 1080;
+const MOCKUP_WIDTH = 414;
+const MOCKUP_HEIGHT = 903;
+
 function resizeStage() {
-  const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const scale = Math.min(innerWidth / DESIGN_WIDTH, innerHeight / DESIGN_HEIGHT);
+  const expanded = Boolean(document.fullscreenElement);
+  const width = expanded ? innerWidth / scale : DESIGN_WIDTH;
+  const height = expanded ? innerHeight / scale : DESIGN_HEIGHT;
+  const phoneScale = Math.min(height * .953 / MOCKUP_HEIGHT, width * .35 / MOCKUP_WIDTH, 1.62);
+  stage.style.width = `${width}px`;
+  stage.style.height = `${height}px`;
   stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  stage.style.setProperty("--walkthrough-scale", phoneScale);
 }
 
 function drawStamps(value) {
@@ -481,6 +497,7 @@ function show(index, updateURL = true) {
     labelTimer = setTimeout(updateLabel, 160);
   }
   stage.classList.toggle("dark", active.dataset.dark === "1");
+  stage.classList.toggle("walkthrough-active", active.classList.contains("walkthrough"));
   count.textContent = `${current + 1} / ${slides.length}`;
   bar.style.width = `${(current + 1) / slides.length * 100}%`;
   animateNumbers(active);
@@ -548,7 +565,10 @@ document.querySelector("#prev").onclick = () => show(current - 1);
 document.querySelector("#next").onclick = () => show(current + 1);
 fullscreen.onclick = toggleFullscreen;
 fullscreen.hidden = !document.fullscreenEnabled;
-document.addEventListener("fullscreenchange", () => fullscreen.setAttribute("aria-label", document.fullscreenElement ? "Exit full screen" : "Full screen"));
+document.addEventListener("fullscreenchange", () => {
+  resizeStage();
+  fullscreen.setAttribute("aria-label", document.fullscreenElement ? "Exit full screen" : "Full screen");
+});
 window.addEventListener("resize", resizeStage);
 window.addEventListener("hashchange", showFromHash);
 reduced.addEventListener("change", () => animateCover(current === 0));
